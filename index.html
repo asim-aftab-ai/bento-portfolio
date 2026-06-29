@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Asim Aftab - AI Developer & Senior Frontend Engineer. Bento Box Grid Design Showcase.">
+    <title>Asim Aftab | AI Developer & Senior Frontend Engineer Portfolio</title>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Script -->
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="header-logo-link">
+                <img src="img/gridly.png" alt="Asim Aftab Gridly Logo">
+            </a>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-toggler" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            
+            <nav id="navbar-menu">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="works.html">Works</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <a href="contact.html" class="btn-talk btn-talk-mobile" style="margin-top: 20px; display: none;">Let's talk</a>
+            </nav>
+            
+            <a href="contact.html" class="btn-talk" id="header-talk-btn">Let's talk</a>
+        </div>
+    </header>
+
+    <!-- Main Bento Grid Content -->
+    <main class="container">
+        <div class="bento-grid">
+            
+            <!-- 1. Profile Hero Card -->
+            <div class="bento-card card-profile fade-in" id="card-profile" onclick="window.location.href='about.html'">
+                <div class="profile-img-wrap">
+                    <img src="img/me.png" alt="Asim Aftab Profile Portrait">
+                </div>
+                <div class="profile-content">
+                    <span class="card-subtitle">AI Developer & Frontend Engineer</span>
+                    <h1 class="card-title">Asim Aftab.</h1>
+                    <p>I build intelligent web applications, custom AI integrations, and premium frontend interfaces.</p>
+                </div>
+                <div class="box-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="46" height="42" viewBox="0 0 46 42">
+                        <path d="M30.9224 21.2014C25.1291 21.2014 24.618 24.7796 24.618 27.3354C24.618 21.5421 21.5509 21.2014 17.9727 21.2014C24.618 21.2014 24.618 17.2824 24.618 14.8969C24.618 20.3494 27.8554 21.2014 30.9224 21.2014Z" fill="#F4F4F4" stroke="#F4F4F4"></path>
+                        <rect y="21.6981" width="1" height="18" transform="rotate(-90 0 21.6981)" fill="#F4F4F4"></rect>
+                        <path d="M9.93715 16.8555C10.9514 13.0701 13.2829 9.77074 16.5123 7.55063C19.7417 5.33052 23.6571 4.33531 27.5547 4.74394C31.4522 5.15258 35.0762 6.93825 37.7749 9.77989C40.4736 12.6215 42.07 16.3327 42.2771 20.2461C42.4842 24.1596 41.2884 28.0185 38.9047 31.1291C36.5211 34.2398 33.1059 36.398 29.2732 37.2157C25.4406 38.0335 21.4419 37.4571 17.9962 35.5903C14.5505 33.7234 11.8839 30.6886 10.4757 27.0314" stroke="#F4F4F4" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- 2. Marquee Ticker Card -->
+            <div class="bento-card card-marquee fade-in" id="card-marquee">
+                <div class="marquee-wrap">
+                    <div class="marquee-text" id="marquee-ticker">
+                        LATEST PROJECTS &bull; <b>ARTIFICIAL INTELLIGENCE</b> &bull; WEB DEVELOPMENT &bull; <b>FRONTEND DESIGN SYSTEM</b> &bull; MACHINE LEARNING &bull; <b>UX ENGINEERING</b> &bull; LATEST PROJECTS &bull; <b>ARTIFICIAL INTELLIGENCE</b> &bull; WEB DEVELOPMENT &bull; <b>FRONTEND DESIGN SYSTEM</b> &bull; MACHINE LEARNING &bull; <b>UX ENGINEERING</b> &bull;
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3. Credentials Card -->
+            <div class="bento-card card-credentials fade-in" id="card-credentials" onclick="window.location.href='about.html'">
+                <div class="sign-wrap">
+                    <img src="img/sign.png" alt="Asim Aftab Written Signature">
+                </div>
+                <span class="card-subtitle">more about me</span>
+                <h2 class="card-title">Credentials</h2>
+                <div class="box-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="46" height="42" viewBox="0 0 46 42">
+                        <path d="M30.9224 21.2014C25.1291 21.2014 24.618 24.7796 24.618 27.3354C24.618 21.5421 21.5509 21.2014 17.9727 21.2014C24.618 21.2014 24.618 17.2824 24.618 14.8969C24.618 20.3494 27.8554 21.2014 30.9224 21.2014Z" fill="#F4F4F4" stroke="#F4F4F4"></path>
+                        <rect y="21.6981" width="1" height="18" transform="rotate(-90 0 21.6981)" fill="#F4F4F4"></rect>
+                        <path d="M9.93715 16.8555C10.9514 13.0701 13.2829 9.77074 16.5123 7.55063C19.7417 5.33052 23.6571 4.33531 27.5547 4.74394C31.4522 5.15258 35.0762 6.93825 37.7749 9.77989C40.4736 12.6215 42.07 16.3327 42.2771 20.2461C42.4842 24.1596 41.2884 28.0185 38.9047 31.1291C36.5211 34.2398 33.1059 36.398 29.2732 37.2157C25.4406 38.0335 21.4419 37.4571 17.9962 35.5903C14.5505 33.7234 11.8839 30.6886 10.4757 27.0314" stroke="#F4F4F4" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- 4. Projects Card -->
+            <div class="bento-card card-projects fade-in" id="card-projects" onclick="window.location.href='works.html'">
+                <div class="works-wrap">
+                    <img src="img/my-works.png" alt="Projects Showcase Preview">
+                </div>
+                <span class="card-subtitle">SHOWCASE</span>
+                <h2 class="card-title">Projects</h2>
+                <div class="box-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="46" height="42" viewBox="0 0 46 42">
+                        <path d="M30.9224 21.2014C25.1291 21.2014 24.618 24.7796 24.618 27.3354C24.618 21.5421 21.5509 21.2014 17.9727 21.2014C24.618 21.2014 24.618 17.2824 24.618 14.8969C24.618 20.3494 27.8554 21.2014 30.9224 21.2014Z" fill="#F4F4F4" stroke="#F4F4F4"></path>
+                        <rect y="21.6981" width="1" height="18" transform="rotate(-90 0 21.6981)" fill="#F4F4F4"></rect>
+                        <path d="M9.93715 16.8555C10.9514 13.0701 13.2829 9.77074 16.5123 7.55063C19.7417 5.33052 23.6571 4.33531 27.5547 4.74394C31.4522 5.15258 35.0762 6.93825 37.7749 9.77989C40.4736 12.6215 42.07 16.3327 42.2771 20.2461C42.4842 24.1596 41.2884 28.0185 38.9047 31.1291C36.5211 34.2398 33.1059 36.398 29.2732 37.2157C25.4406 38.0335 21.4419 37.4571 17.9962 35.5903C14.5505 33.7234 11.8839 30.6886 10.4757 27.0314" stroke="#F4F4F4" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- 5. GFonts / Blog Card -->
+            <div class="bento-card card-gfonts fade-in" id="card-gfonts" onclick="window.location.href='works.html?filter=design'">
+                <div class="gfonts-wrap">
+                    <img src="img/gfonts.png" alt="Google Fonts & Design Showcase Preview">
+                </div>
+                <span class="card-subtitle">Blog</span>
+                <h2 class="card-title">GFonts</h2>
+                <div class="box-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="46" height="42" viewBox="0 0 46 42">
+                        <path d="M30.9224 21.2014C25.1291 21.2014 24.618 24.7796 24.618 27.3354C24.618 21.5421 21.5509 21.2014 17.9727 21.2014C24.618 21.2014 24.618 17.2824 24.618 14.8969C24.618 20.3494 27.8554 21.2014 30.9224 21.2014Z" fill="#F4F4F4" stroke="#F4F4F4"></path>
+                        <rect y="21.6981" width="1" height="18" transform="rotate(-90 0 21.6981)" fill="#F4F4F4"></rect>
+                        <path d="M9.93715 16.8555C10.9514 13.0701 13.2829 9.77074 16.5123 7.55063C19.7417 5.33052 23.6571 4.33531 27.5547 4.74394C31.4522 5.15258 35.0762 6.93825 37.7749 9.77989C40.4736 12.6215 42.07 16.3327 42.2771 20.2461C42.4842 24.1596 41.2884 28.0185 38.9047 31.1291C36.5211 34.2398 33.1059 36.398 29.2732 37.2157C25.4406 38.0335 21.4419 37.4571 17.9962 35.5903C14.5505 33.7234 11.8839 30.6886 10.4757 27.0314" stroke="#F4F4F4" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- 6. Services Offering Card -->
+            <div class="bento-card card-services fade-in" id="card-services" onclick="window.location.href='about.html#services'">
+                <div class="services-icons">
+                    <!-- AI Brain Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.44 2.5 2.5 0 0 1 0-3.12 3 3 0 0 1 0-4.88 2.5 2.5 0 0 1 0-3.12A2.5 2.5 0 0 1 9.5 2Z"></path>
+                        <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.44 2.5 2.5 0 0 0 0-3.12 3 3 0 0 0 0-4.88 2.5 2.5 0 0 0 0-3.12A2.5 2.5 0 0 0 14.5 2Z"></path>
+                    </svg>
+                    <!-- Web Development Code Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <!-- UI UX Figma Circles Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                        <path d="M19 10V5a7 7 0 0 0-14 0v5"></path>
+                        <path d="M5 10a7 7 0 0 0 14 0"></path>
+                        <line x1="12" y1="12" x2="12" y2="22"></line>
+                    </svg>
+                    <!-- Cloud Systems Server Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                        <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                        <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                        <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                    </svg>
+                </div>
+                <div>
+                    <span class="card-subtitle">specialization</span>
+                    <h2 class="card-title">Services Offering</h2>
+                </div>
+                <div class="box-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="46" height="42" viewBox="0 0 46 42">
+                        <path d="M30.9224 21.2014C25.1291 21.2014 24.618 24.7796 24.618 27.3354C24.618 21.5421 21.5509 21.2014 17.9727 21.2014C24.618 21.2014 24.618 17.2824 24.618 14.8969C24.618 20.3494 27.8554 21.2014 30.9224 21.2014Z" fill="#F4F4F4" stroke="#F4F4F4"></path>
+                        <rect y="21.6981" width="1" height="18" transform="rotate(-90 0 21.6981)" fill="#F4F4F4"></rect>
+                        <path d="M9.93715 16.8555C10.9514 13.0701 13.2829 9.77074 16.5123 7.55063C19.7417 5.33052 23.6571 4.33531 27.5547 4.74394C31.4522 5.15258 35.0762 6.93825 37.7749 9.77989C40.4736 12.6215 42.07 16.3327 42.2771 20.2461C42.4842 24.1596 41.2884 28.0185 38.9047 31.1291C36.5211 34.2398 33.1059 36.398 29.2732 37.2157C25.4406 38.0335 21.4419 37.4571 17.9962 35.5903C14.5505 33.7234 11.8839 30.6886 10.4757 27.0314" stroke="#F4F4F4" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- 7. Social Profiles Card -->
+            <div class="bento-card card-profiles fade-in" id="card-profiles" onclick="window.location.href='contact.html'">
+                <div class="social-wrap">
+                    <!-- GitHub -->
+                    <a href="https://github.com/asim-aftab-ai" target="_blank" aria-label="GitHub Profile" onclick="event.stopPropagation();">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path>
+                        </svg>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn Profile" onclick="event.stopPropagation();">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+                        </svg>
+                    </a>
+                    <!-- Twitter -->
+                    <a href="https://twitter.com" target="_blank" aria-label="Twitter Profile" onclick="event.stopPropagation();">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
+                        </svg>
+                    </a>
+                </div>
+                <span class="card-subtitle">STAY WITH ME</span>
+                <h2 class="card-title">Profiles</h2>
+                <div class="box-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="46" height="42" viewBox="0 0 46 42">
+                        <path d="M30.9224 21.2014C25.1291 21.2014 24.618 24.7796 24.618 27.3354C24.618 21.5421 21.5509 21.2014 17.9727 21.2014C24.618 21.2014 24.618 17.2824 24.618 14.8969C24.618 20.3494 27.8554 21.2014 30.9224 21.2014Z" fill="#F4F4F4" stroke="#F4F4F4"></path>
+                        <rect y="21.6981" width="1" height="18" transform="rotate(-90 0 21.6981)" fill="#F4F4F4"></rect>
+                        <path d="M9.93715 16.8555C10.9514 13.0701 13.2829 9.77074 16.5123 7.55063C19.7417 5.33052 23.6571 4.33531 27.5547 4.74394C31.4522 5.15258 35.0762 6.93825 37.7749 9.77989C40.4736 12.6215 42.07 16.3327 42.2771 20.2461C42.4842 24.1596 41.2884 28.0185 38.9047 31.1291C36.5211 34.2398 33.1059 36.398 29.2732 37.2157C25.4406 38.0335 21.4419 37.4571 17.9962 35.5903C14.5505 33.7234 11.8839 30.6886 10.4757 27.0314" stroke="#F4F4F4" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- 8. Statistics Card -->
+            <div class="bento-card card-stats fade-in" id="card-stats">
+                <div class="stat-item">
+                    <div class="stat-number">05+</div>
+                    <div class="stat-label">Years<br>Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+50</div>
+                    <div class="stat-label">Clients<br>Worldwide</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+100</div>
+                    <div class="stat-label">Total<br>Projects</div>
+                </div>
+            </div>
+            
+            <!-- 9. CTA Let's Work Together Card -->
+            <div class="bento-card card-cta fade-in" id="card-cta" onclick="window.location.href='contact.html'">
+                <div class="cta-icon">
+                    <img src="img/icon2.png" alt="Star Accent Decoration">
+                </div>
+                <div class="cta-wrap">
+                    <h2 class="cta-text">Let's<br>work <span>together.</span></h2>
+                </div>
+                <div class="box-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="46" height="42" viewBox="0 0 46 42">
+                        <path d="M30.9224 21.2014C25.1291 21.2014 24.618 24.7796 24.618 27.3354C24.618 21.5421 21.5509 21.2014 17.9727 21.2014C24.618 21.2014 24.618 17.2824 24.618 14.8969C24.618 20.3494 27.8554 21.2014 30.9224 21.2014Z" fill="#F4F4F4" stroke="#F4F4F4"></path>
+                        <rect y="21.6981" width="1" height="18" transform="rotate(-90 0 21.6981)" fill="#F4F4F4"></rect>
+                        <path d="M9.93715 16.8555C10.9514 13.0701 13.2829 9.77074 16.5123 7.55063C19.7417 5.33052 23.6571 4.33531 27.5547 4.74394C31.4522 5.15258 35.0762 6.93825 37.7749 9.77989C40.4736 12.6215 42.07 16.3327 42.2771 20.2461C42.4842 24.1596 41.2884 28.0185 38.9047 31.1291C36.5211 34.2398 33.1059 36.398 29.2732 37.2157C25.4406 38.0335 21.4419 37.4571 17.9962 35.5903C14.5505 33.7234 11.8839 30.6886 10.4757 27.0314" stroke="#F4F4F4" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <a href="index.html" class="footer-logo">
+                <img src="img/gridly.png" alt="Asim Aftab Footer Logo">
+            </a>
+            <ul class="footer-nav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="works.html">Works</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <p class="copyright">&copy; All rights reserved by Asim Aftab</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,1320 @@
+/* -------------------------------------------------------------
+ * Bento Grid Portfolio CSS Design System
+ * Inspired by gridly.kitkitgo.com
+ * Customized for Asim Aftab
+ * ------------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Slab:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+  /* Colors */
+  --bg-color: #0F0F0F;
+  --card-bg: #181818;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border-hover: rgba(255, 255, 255, 0.25);
+  
+  --text-primary: #FFFFFF;
+  --text-secondary: #BCBCBC;
+  --text-muted: #9F9F9F;
+  
+  --accent-blue: #3C58E3;
+  --accent-gradient: linear-gradient(90deg, #3C58E3 -15%, #C2EBFF 58%, #5AB5E2 97%);
+  --card-gradient: linear-gradient(120deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.01) 100%);
+  
+  /* Fonts */
+  --font-heading: 'Roboto Slab', serif;
+  --font-subheading: 'Inter', sans-serif;
+  --font-body: 'Roboto', sans-serif;
+  
+  /* Layout Spacing */
+  --grid-gap: 24px;
+  --card-padding: 40px;
+  --border-radius: 30px;
+  
+  /* Shadows */
+  --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.7);
+  
+  /* Transitions */
+  --transition-speed: 0.3s;
+  --transition-bezier: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* -------------------------------------------------------------
+ * Reset & Base Styles
+ * ------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  min-height: 100vh;
+  text-rendering: optimizeSpeed;
+  overflow-x: hidden;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Utilities */
+.text-uppercase {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* -------------------------------------------------------------
+ * Header & Navigation
+ * ------------------------------------------------------------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 24px 0;
+  background: rgba(15, 15, 15, 0.8);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: all var(--transition-speed);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.logo img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+}
+
+nav a {
+  font-family: var(--font-subheading);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--transition-speed);
+}
+
+nav a:hover, nav a.active {
+  color: var(--text-primary);
+}
+
+/* Glass Header Button */
+.btn-talk {
+  font-family: var(--font-subheading);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: #1E1E1E;
+  border: 1px solid var(--card-border);
+  padding: 12px 28px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+}
+
+.btn-talk:hover {
+  background: var(--text-primary);
+  color: var(--bg-color);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Mobile Toggler */
+.menu-toggler {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggler svg {
+  stroke: var(--text-primary);
+}
+
+/* -------------------------------------------------------------
+ * Bento Grid Core
+ * ------------------------------------------------------------- */
+main.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 80px 24px;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--grid-gap);
+  grid-auto-flow: dense;
+}
+
+/* -------------------------------------------------------------
+ * Bento Card Base Styles
+ * ------------------------------------------------------------- */
+.bento-card {
+  position: relative;
+  background-color: var(--card-bg);
+  background-image: var(--card-gradient);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--shadow-main);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 220px;
+  cursor: pointer;
+  transition: transform var(--transition-speed) var(--transition-bezier),
+              border-color var(--transition-speed),
+              box-shadow var(--transition-speed);
+}
+
+.bento-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.bento-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Circular Arrow Icon Button inside cards */
+.box-icon {
+  position: absolute;
+  bottom: var(--card-padding);
+  right: var(--card-padding);
+  width: 46px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.2;
+  transition: opacity var(--transition-speed) var(--transition-bezier);
+  z-index: 2;
+}
+
+.bento-card:hover .box-icon {
+  opacity: 1;
+}
+
+.box-icon svg {
+  fill: none;
+  stroke: #F4F4F4;
+  transition: stroke var(--transition-speed);
+}
+
+/* Card Titles */
+.card-subtitle {
+  font-family: var(--font-subheading);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+  z-index: 1;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+  z-index: 1;
+}
+
+/* -------------------------------------------------------------
+ * Specific Bento Card Implementations
+ * ------------------------------------------------------------- */
+
+/* 1. Profile / Hero Card */
+.card-profile {
+  grid-column: span 2;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  min-height: 460px;
+}
+
+.profile-img-wrap {
+  width: 45%;
+  height: 100%;
+  min-height: 300px;
+  border-radius: var(--border-radius) 0 var(--border-radius) 0;
+  background: var(--accent-gradient);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.profile-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-content {
+  width: 55%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 20px;
+}
+
+.profile-content .card-subtitle {
+  margin-bottom: 12px;
+}
+
+.profile-content h1.card-title {
+  font-size: 38px;
+  margin-bottom: 16px;
+}
+
+.profile-content p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* 2. Marquee / Ticker Card */
+.card-marquee {
+  grid-column: span 2;
+  min-height: auto;
+  height: 60px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  border-radius: 30px;
+  cursor: default;
+}
+
+.card-marquee:hover {
+  transform: none;
+  border-color: var(--card-border);
+  box-shadow: var(--shadow-main);
+}
+
+.marquee-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.marquee-text {
+  display: inline-block;
+  animation: marquee 25s linear infinite;
+  font-family: var(--font-subheading);
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.marquee-text b {
+  color: var(--text-primary);
+  font-weight: 500;
+  margin: 0 10px;
+}
+
+/* 3. Credentials Card */
+.card-credentials {
+  grid-column: span 1;
+}
+
+.sign-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120px;
+  margin-bottom: 20px;
+}
+
+.sign-wrap img {
+  max-height: 100%;
+  width: auto;
+  opacity: 0.85;
+}
+
+/* 4. Projects Showcase Card */
+.card-projects {
+  grid-column: span 1;
+}
+
+.works-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120px;
+  margin-bottom: 20px;
+}
+
+.works-wrap img {
+  max-height: 100%;
+  width: auto;
+}
+
+/* 5. GFonts / Blog Card */
+.card-gfonts {
+  grid-column: span 1;
+}
+
+.gfonts-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120px;
+  margin-bottom: 20px;
+}
+
+.gfonts-wrap img {
+  max-height: 100%;
+  width: auto;
+}
+
+/* 6. Services Card */
+.card-services {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.services-icons {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 120px;
+  margin-bottom: 20px;
+}
+
+.services-icons svg {
+  color: var(--text-muted);
+  width: 44px;
+  height: 44px;
+  transition: all var(--transition-speed);
+}
+
+.bento-card:hover .services-icons svg {
+  color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+/* 7. Social Profiles Card */
+.card-profiles {
+  grid-column: span 1;
+}
+
+.social-wrap {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  align-items: center;
+  height: 120px;
+  margin-bottom: 20px;
+}
+
+.social-wrap a {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all var(--transition-speed);
+}
+
+.social-wrap a:hover {
+  background: var(--text-primary);
+  color: var(--bg-color);
+  transform: translateY(-3px);
+  border-color: var(--text-primary);
+}
+
+.social-wrap a svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* 8. Stats / Counters Card */
+.card-stats {
+  grid-column: span 2;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  min-height: 220px;
+}
+
+.stat-item {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 24px 30px;
+  flex-grow: 1;
+  margin: 0 10px;
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.01);
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #777777 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+  font-family: var(--font-subheading);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+
+/* 9. Let's Work Together Card (CTA) */
+.card-cta {
+  grid-column: span 2;
+  position: relative;
+}
+
+.cta-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.cta-icon {
+  position: absolute;
+  top: var(--card-padding);
+  left: var(--card-padding);
+}
+
+.cta-text {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.cta-text span {
+  color: var(--accent-blue);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* -------------------------------------------------------------
+ * Pages Layouts & Bento Customizations
+ * ------------------------------------------------------------- */
+
+/* Page Header Title Section */
+.page-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.page-header h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.page-header p {
+  font-family: var(--font-subheading);
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+/* --- About Page Specifics --- */
+.card-about-large {
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.card-about-large h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.card-about-large p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 15px;
+}
+
+.card-timeline {
+  grid-column: span 2;
+  grid-row: span 2;
+  justify-content: flex-start;
+  min-height: 450px;
+}
+
+.timeline-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 30px;
+  width: 100%;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-primary);
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 20px;
+  bottom: -22px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.timeline-item:last-child::after {
+  display: none;
+}
+
+.timeline-date {
+  font-family: var(--font-subheading);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.timeline-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.timeline-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.card-skills-bento {
+  grid-column: span 4;
+  justify-content: flex-start;
+}
+
+.skills-grid-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+  margin-top: 30px;
+}
+
+.skill-category-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.skill-category-box h3 {
+  font-size: 16px;
+  font-family: var(--font-subheading);
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 8px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.skill-list li {
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: var(--font-subheading);
+}
+
+/* --- Works / Projects Page Specifics --- */
+.portfolio-filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 50px;
+}
+
+.filter-btn {
+  font-family: var(--font-subheading);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 10px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-color);
+  border-color: var(--text-primary);
+}
+
+.card-project-item {
+  grid-column: span 1;
+  min-height: 380px;
+}
+
+.project-img-wrap {
+  height: 200px;
+  width: 100%;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--card-border);
+}
+
+.project-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card-project-item:hover .project-img-wrap img {
+  transform: scale(1.05);
+}
+
+.card-project-item.hide {
+  display: none;
+}
+
+/* --- Contact Page Specifics --- */
+.card-contact-info {
+  grid-column: span 1;
+  justify-content: flex-start;
+  min-height: auto;
+}
+
+.contact-info-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  border: 1px solid var(--card-border);
+}
+
+.contact-info-icon svg {
+  width: 22px;
+  height: 22px;
+  color: var(--text-primary);
+}
+
+.card-contact-info .info-value {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-top: 8px;
+  font-family: var(--font-subheading);
+}
+
+.card-contact-form {
+  grid-column: span 2;
+  grid-row: span 2;
+  justify-content: flex-start;
+  min-height: 480px;
+}
+
+.contact-form-wrap {
+  width: 100%;
+  margin-top: 30px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group input, .form-group textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--card-border);
+  padding: 16px;
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  transition: border-color var(--transition-speed);
+}
+
+.form-group input:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.form-group textarea {
+  height: 140px;
+  resize: none;
+}
+
+.btn-submit {
+  width: 100%;
+  background: var(--text-primary);
+  color: var(--bg-color);
+  font-family: var(--font-subheading);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+}
+
+.btn-submit:hover {
+  background: #EAEAEA;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+.form-message {
+  margin-top: 15px;
+  font-size: 14px;
+  font-family: var(--font-subheading);
+  text-align: center;
+}
+
+.form-message.success {
+  color: #61CE70;
+}
+
+.form-message.error {
+  color: #DC2626;
+}
+
+/* -------------------------------------------------------------
+ * Dynamic Project Detail Modal (JS Triggered)
+ * ------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius);
+  width: 90%;
+  max-width: 800px;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 48px;
+  box-shadow: var(--shadow-hover);
+  transform: scale(0.9);
+  transition: transform 0.3s var(--transition-bezier);
+}
+
+.modal-overlay.show .modal-content {
+  transform: scale(1);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all var(--transition-speed);
+}
+
+.modal-close-btn:hover {
+  background: var(--text-primary);
+  color: var(--bg-color);
+}
+
+.modal-project-img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  border: 1px solid var(--card-border);
+}
+
+.modal-project-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.modal-project-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  font-family: var(--font-subheading);
+  padding: 4px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.modal-project-desc {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+.modal-project-links {
+  display: flex;
+  gap: 15px;
+}
+
+.btn-modal-link {
+  font-family: var(--font-subheading);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition-speed);
+}
+
+.btn-modal-primary {
+  background: var(--text-primary);
+  color: var(--bg-color);
+}
+
+.btn-modal-primary:hover {
+  background: #EAEAEA;
+  transform: translateY(-2px);
+}
+
+.btn-modal-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--card-border);
+}
+
+.btn-modal-secondary:hover {
+  background: rgba(255, 255, 255, 0.03);
+  transform: translateY(-2px);
+}
+
+/* -------------------------------------------------------------
+ * Footer Layout
+ * ------------------------------------------------------------- */
+footer {
+  padding: 80px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  background-color: var(--bg-color);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.footer-logo img {
+  height: 32px;
+  width: auto;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.footer-nav a {
+  font-family: var(--font-subheading);
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: color var(--transition-speed);
+}
+
+.footer-nav a:hover {
+  color: var(--text-primary);
+}
+
+.copyright {
+  font-family: var(--font-subheading);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* -------------------------------------------------------------
+ * Keyframe Animations
+ * ------------------------------------------------------------- */
+
+/* Infinite Marquee Text Ticker Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Fade-In Entrance Animation on Scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--transition-bezier), transform 0.6s var(--transition-bezier);
+}
+
+.fade-in.appear {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------------------------------------------------
+ * Mobile Responsive Breakpoints
+ * ------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  :root {
+    --card-padding: 30px;
+  }
+  
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .card-profile {
+    grid-column: span 2;
+    min-height: 400px;
+  }
+  
+  .card-services {
+    grid-column: span 2;
+  }
+  
+  .card-about-large {
+    grid-column: span 2;
+  }
+  
+  .card-timeline {
+    grid-column: span 2;
+  }
+  
+  .card-skills-bento {
+    grid-column: span 2;
+  }
+  
+  .skills-grid-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .card-contact-form {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --card-padding: 24px;
+    --grid-gap: 16px;
+  }
+  
+  header {
+    padding: 16px 0;
+  }
+  
+  .nav-container {
+    padding: 0 16px;
+  }
+  
+  nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    height: 100vh;
+    background: #141414;
+    border-left: 1px solid var(--card-border);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    padding: 100px 40px;
+    transition: right 0.4s var(--transition-bezier);
+  }
+  
+  nav.open {
+    right: 0;
+  }
+  
+  nav ul {
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 40px;
+  }
+  
+  nav a {
+    font-size: 20px;
+  }
+  
+  .menu-toggler {
+    display: block;
+    z-index: 1002;
+  }
+  
+  .btn-talk {
+    display: none; /* hidden on mobile navbar, will be inside hamburger menu if needed, or simply let footer do the CTA */
+  }
+  
+  nav .btn-talk-mobile {
+    display: block;
+    text-align: center;
+    background: var(--text-primary);
+    color: var(--bg-color);
+  }
+  
+  main.container {
+    padding: 20px 16px 60px 16px;
+  }
+  
+  .bento-grid {
+    grid-template-columns: 1fr;
+    gap: var(--grid-gap);
+  }
+  
+  .bento-card {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+    min-height: 200px !important;
+  }
+  
+  .card-profile {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    min-height: auto !important;
+    gap: 20px;
+  }
+  
+  .profile-img-wrap {
+    width: 100%;
+    min-height: 240px;
+    height: 240px;
+    border-radius: var(--border-radius);
+  }
+  
+  .profile-content {
+    width: 100%;
+    padding-right: 0;
+  }
+  
+  .profile-content h1.card-title {
+    font-size: 28px;
+  }
+  
+  .card-marquee {
+    height: 50px;
+  }
+  
+  .card-stats {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+  
+  .stat-item {
+    margin: 0;
+    padding: 16px;
+  }
+  
+  .cta-text {
+    font-size: 32px;
+  }
+  
+  .skills-grid-wrapper {
+    grid-template-columns: 1fr;
+  }
+  
+  .portfolio-filter-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .filter-btn {
+    flex-grow: 1;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  
+  .modal-content {
+    padding: 24px;
+    border-radius: 20px;
+  }
+  
+  .modal-project-img {
+    height: 200px;
+    margin-bottom: 20px;
+  }
+  
+  .modal-project-title {
+    font-size: 26px;
+  }
+  
+  .btn-modal-link {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .modal-project-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
